@@ -43,6 +43,14 @@ function text(at, value) {
 /**
  * @param {string} at
  * @param {unknown} value
+ */
+function optionalText(at, value) {
+  assert.ok(value === undefined || isText(value), `${at} must be a string`);
+}
+
+/**
+ * @param {string} at
+ * @param {unknown} value
  * @returns {unknown[]}
  */
 function list(at, value) {
@@ -61,7 +69,7 @@ function record(at, value) {
 }
 
 /**
- * Checks a template of `manifest.json` the way `ajs module init` decodes it.
+ * Checks a template of `manifest.json` against what `ajs module init` decodes.
  * @param {string} at
  * @param {unknown} value
  */
@@ -70,6 +78,7 @@ function checkTemplate(at, value) {
   for (const field of ["name", "repository", "branch"]) {
     text(`${at}.${field}`, template[field]);
   }
+  optionalText(`${at}.description`, template.description);
   const { install, packageManager, nextSteps = [] } = template;
   assert.ok(
     install === undefined || install === true || install === false,
@@ -80,15 +89,18 @@ function checkTemplate(at, value) {
       PACKAGE_MANAGERS.some((name) => name === packageManager),
     `${at}.packageManager must be one of ${PACKAGE_MANAGERS.join(", ")}`,
   );
-  for (const [index, step] of list(`${at}.nextSteps`, nextSteps).entries()) {
-    text(
-      `${at}.nextSteps[${index}].command`,
-      record(`${at}.nextSteps[${index}]`, step).command,
-    );
+  for (const [index, entry] of list(`${at}.nextSteps`, nextSteps).entries()) {
+    const step = record(`${at}.nextSteps[${index}]`, entry);
+    text(`${at}.nextSteps[${index}].command`, step.command);
+    optionalText(`${at}.nextSteps[${index}].description`, step.description);
   }
 }
 
-/** The catalog `ajs` reads from `manifest.json`: the package of each interface folder, the starred folders and the templates. */
+/**
+ * The catalog `ajs` reads from `manifest.json`: the package of each interface folder, the starred folders and the templates.
+ * It holds the registry to more than the decoder in `@antelopejs/core` asks: every member is present and every value
+ * the decoder checks has its type.
+ */
 function readCatalog() {
   const catalog = record("manifest.json", readJson("manifest.json"));
   for (const member of ["templates", "projectTemplates"]) {
@@ -110,7 +122,8 @@ function readCatalog() {
 }
 
 /**
- * The package `interfaces/<folder>/manifest.json` describes, once its modules decode as `ajs` reads them.
+ * The package `interfaces/<folder>/manifest.json` describes, once its modules decode as `ajs` reads them. The registry
+ * also requires the description and the package the decoder leaves optional.
  * @param {string} folder
  * @returns {string}
  */
@@ -124,7 +137,11 @@ function interfacePackage(folder) {
   ).entries()) {
     const module = record(`${at}: modules[${index}]`, entry);
     text(`${at}: modules[${index}].name`, module.name);
-    const { type } = record(`${at}: modules[${index}].source`, module.source);
+    const { type, id } = record(
+      `${at}: modules[${index}].source`,
+      module.source,
+    );
+    optionalText(`${at}: modules[${index}].source.id`, id);
     assert.ok(
       SOURCE_TYPES.some((source) => source === type),
       `${at}: modules[${index}].source.type must be one of ${SOURCE_TYPES.join(", ")}`,

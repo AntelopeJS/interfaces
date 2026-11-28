@@ -1,0 +1,37 @@
+{
+  "name": "interfaces",
+  "private": true,
+  "description": "The AntelopeJS interface registry the ajs CLI reads: manifest.json and one manifest per interface under interfaces/",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AntelopeJS/interfaces.git"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "sync": "antelopejs-sync",
+    "sync:check": "antelopejs-sync --check",
+    "prepare": "if [ -e .git ] && command -v git >/dev/null 2>&1 && command -v lefthook >/dev/null 2>&1 && GIT_DIR=.git GIT_WORK_TREE=. git rev-parse --git-dir >/dev/null 2>&1; then GIT_DIR=.git GIT_WORK_TREE=. lefthook install; fi",
+    "checks": "antelopejs-checks",
+    "size": "antelopejs-check-size",
+    "suppressions": "antelopejs-suppressions",
+    "suppressions:update": "antelopejs-suppressions --update",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "knip": "knip"
+  },
+  "devDependencies": {
+    "@antelopejs/tooling-configs": "^0.10.16",
+    "@types/node": "^24.19.4",
+    "knip": "^6.34.0",
+    "lefthook": "^2.2.2",
+    "oxfmt": "^0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "^7.0.2008",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "pnpm@10.34.9"
+}

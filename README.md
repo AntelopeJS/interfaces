@@ -18,7 +18,7 @@ The catalog the `ajs` CLI reads to find which modules implement an interface. It
 
 - `ajs project modules install` finds the interfaces a project imports without an implementation, and offers the modules this registry lists for them.
 - `ajs module init` offers the starred interfaces of this registry when it scaffolds a module, and the templates listed here.
-- `ajs project init` also offers complete project templates, including **DMS Starter**, **DMS Connect Demo**, **DMS Demo**, and **DMS Adonis**.
+- `ajs project init` also offers complete project templates, including **DMS**, **DMS Connect Demo**, **DMS Demo**, and **DMS Adonis**.
 - Each interface has a folder under `interfaces/` with a `manifest.json`: a description, the interface package and the modules that implement it.
 - The root `manifest.json` maps each interface package to its folder and lists the starred interfaces and the project templates.
 
@@ -78,7 +78,7 @@ npx @antelopejs/core project modules install
 ### Start a DMS project with Docker
 
 ```bash
-npx @antelopejs/core project init my-app --template dms-starter --yes
+npx @antelopejs/core project init my-app --template dms --yes
 cd my-app
 docker compose up
 ```

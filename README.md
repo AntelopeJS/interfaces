@@ -83,7 +83,7 @@ cd my-app
 docker compose up
 ```
 
-This template runs the DMS and the AI assistant with no sample data. Docker Compose also starts the MongoDB that the DMS needs. When the dashboard is ready on <http://localhost:3001>, open the onboarding address that the `dms` log prints after `[DMS] No owner exists yet`, and create the first administrator. See the [template README](https://github.com/AntelopeJS/template-dms#readme).
+This template runs the DMS and the AI assistant with no sample data. Docker Compose also starts the PostgreSQL where the DMS keeps its own data. When the dashboard is ready on <http://localhost:3001>, open the onboarding address that the `dms` log prints after `[DMS] No owner exists yet`, and create the first administrator. See the [template README](https://github.com/AntelopeJS/template-dms#readme).
 
 ### Try the Connect flow on a sample database
 

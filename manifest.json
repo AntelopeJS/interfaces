@@ -86,7 +86,7 @@
   ],
   "projectTemplates": [
     {
-      "name": "DMS Starter",
+      "name": "DMS",
       "description": "AntelopeJS DMS with the AI assistant, its onboarding and live mockups, and no sample data. Connect your Postgres, MySQL/MariaDB or MongoDB database, or start from scratch. Requires Docker.",
       "repository": "https://github.com/AntelopeJS/template-dms.git",
       "branch": "main",

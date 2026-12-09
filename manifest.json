@@ -95,7 +95,7 @@
       "nextSteps": [
         {
           "command": "docker compose up",
-          "description": "Start the DMS and its MongoDB. When the dashboard is ready on http://localhost:3001, open the onboarding address printed in the dms log and create the first administrator."
+          "description": "Start the DMS and its PostgreSQL. When the dashboard is ready on http://localhost:3001, open the onboarding address printed in the dms log and create the first administrator."
         }
       ]
     },

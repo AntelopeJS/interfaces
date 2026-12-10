@@ -12,7 +12,7 @@
     "test": "node --test \"test/*.test.mjs\"",
     "sync": "antelopejs-sync",
     "sync:check": "antelopejs-sync --check",
-    "prepare": "if [ -e .git ] && command -v git >/dev/null 2>&1 && command -v lefthook >/dev/null 2>&1 && GIT_DIR=.git GIT_WORK_TREE=. git rev-parse --git-dir >/dev/null 2>&1; then GIT_DIR=.git GIT_WORK_TREE=. lefthook install; fi",
+    "prepare": "node -e \"const{existsSync}=require('fs'),{spawnSync}=require('child_process');const env=Object.assign({},process.env,{GIT_DIR:'.git',GIT_WORK_TREE:'.'});const run=(command,stdio)=>spawnSync(command,{env,stdio,shell:true}).status;if(existsSync('.git')&&run('git rev-parse --git-dir','ignore')===0&&run('lefthook version','ignore')===0)process.exitCode=run('lefthook install','inherit')\"",
     "checks": "antelopejs-checks",
     "size": "antelopejs-check-size",
     "suppressions": "antelopejs-suppressions",
@@ -21,10 +21,11 @@
     "lint": "oxlint",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "knip": "knip"
+    "knip": "knip",
+    "ci:gates": "npx -y --loglevel=error github:AntelopeJS/.github#v2 docs skills extra module-locks secrets"
   },
   "devDependencies": {
-    "@antelopejs/tooling-configs": "^0.11.0",
+    "@antelopejs/tooling-configs": "~0.11.3",
     "@types/node": "^24.19.4",
     "knip": "^6.34.0",
     "lefthook": "^2.2.2",

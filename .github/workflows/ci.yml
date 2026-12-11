@@ -58,8 +58,12 @@ jobs:
       - uses: AntelopeJS/tooling-configs/actions/docs@310e3d861b2da2244902854379176c91e1ebc68e
         with:
           files: README.md
+  interface-consumers:
+    permissions:
+      contents: read
+    uses: AntelopeJS/.github/.github/workflows/interface-consumers.yml@v2
   verdict:
-    needs: [ci, renovate-sync, checks]
+    needs: [ci, renovate-sync, checks, interface-consumers]
     if: ${{ !cancelled() }}
     permissions: {}
     uses: AntelopeJS/.github/.github/workflows/ci-verdict.yml@v2

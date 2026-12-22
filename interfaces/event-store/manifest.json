@@ -1,0 +1,22 @@
+{
+  "description": "Logs and event data: append, read, aggregate, purge and copy event streams.",
+  "package": "@antelopejs/interface-event-store",
+  "modules": [
+    {
+      "name": "event-store-database",
+      "source": {
+        "type": "package",
+        "package": "@antelopejs/event-store-database",
+        "version": "latest"
+      }
+    },
+    {
+      "name": "clickhouse",
+      "source": {
+        "type": "package",
+        "package": "@antelopejs/clickhouse",
+        "version": "latest"
+      }
+    }
+  ]
+}

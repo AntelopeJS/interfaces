@@ -1,0 +1,30 @@
+{
+  "description": "Provider-agnostic subscriptions with recurring billing of a saved payment method, trials, cancellation and normalised lifecycle events.",
+  "package": "@antelopejs/interface-subscriptions",
+  "modules": [
+    {
+      "name": "stripe",
+      "source": {
+        "type": "package",
+        "package": "@antelopejs/stripe",
+        "version": "latest"
+      }
+    },
+    {
+      "name": "mollie",
+      "source": {
+        "type": "package",
+        "package": "@antelopejs/mollie",
+        "version": "latest"
+      }
+    },
+    {
+      "name": "payment-subscriptions",
+      "source": {
+        "type": "package",
+        "package": "@antelopejs/payment-subscriptions",
+        "version": "latest"
+      }
+    }
+  ]
+}

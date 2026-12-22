@@ -1,0 +1,30 @@
+{
+  "description": "Provider-agnostic payments with hosted checkout, direct payments with authorization and capture, refunds, saved payment methods and normalised webhook events.",
+  "package": "@antelopejs/interface-payment",
+  "modules": [
+    {
+      "name": "stripe",
+      "source": {
+        "type": "package",
+        "package": "@antelopejs/stripe",
+        "version": "latest"
+      }
+    },
+    {
+      "name": "mollie",
+      "source": {
+        "type": "package",
+        "package": "@antelopejs/mollie",
+        "version": "latest"
+      }
+    },
+    {
+      "name": "checkout-com",
+      "source": {
+        "type": "package",
+        "package": "@antelopejs/checkout-com",
+        "version": "latest"
+      }
+    }
+  ]
+}

@@ -101,10 +101,12 @@ This template runs the same DMS with a PostgreSQL sample database. `docker compo
 ```bash
 npx @antelopejs/core project init my-app --template dms-demo --yes
 cd my-app
+docker compose up -d
 pnpm dev
 ```
 
-The demo requires Node.js 24, pnpm and a running MongoDB instance. Run
+The demo requires Node.js 24, pnpm and a running PostgreSQL server, which
+`docker compose up -d` starts. Run
 `pnpm frontend:dev` in a second terminal. Then open the onboarding address that
 the backend console prints, and create the first administrator. See the
 [template README](https://github.com/AntelopeJS/template-dms-demo#readme)

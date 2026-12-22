@@ -103,14 +103,14 @@
     },
     {
       "name": "DMS Demo",
-      "description": "Complete dashboard with all DMS features and a Vue frontend. Requires Node.js 24, pnpm and MongoDB.",
+      "description": "Complete dashboard with all DMS features and a Vue frontend. Requires Node.js 24, pnpm and PostgreSQL.",
       "repository": "https://github.com/AntelopeJS/template-dms-demo.git",
       "branch": "main",
       "packageManager": "pnpm",
       "nextSteps": [
         {
           "command": "pnpm dev",
-          "description": "Start MongoDB first, then install the configured modules and start the DMS backend. No .env is required with the development defaults."
+          "description": "Start PostgreSQL first, with docker compose up -d or your own server set in DATABASE_URL. Then this installs the configured modules and starts the DMS backend. No .env is required with the development defaults."
         },
         {
           "command": "pnpm frontend:dev",

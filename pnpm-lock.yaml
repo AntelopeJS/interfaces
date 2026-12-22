@@ -10,7 +10,7 @@ importers:
     devDependencies:
       '@antelopejs/tooling-configs':
         specifier: ~0.11.3
-        version: 0.11.10(knip@6.56.2)(oxfmt@0.82.0)(oxlint@1.97.0(oxlint-tsgolint@7.1.2000))
+        version: 0.11.12(knip@6.56.2)(oxfmt@0.82.0)(oxlint@1.97.0(oxlint-tsgolint@7.1.2000))
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
@@ -35,8 +35,8 @@ importers:
 
 packages:
 
-  '@antelopejs/tooling-configs@0.11.10':
-    resolution: {integrity: sha512-eboAK21oIFJAFbB8cypbH2SHk6hCn2d8EtbUcQYvDD68JGxOWCGxxQI/kuWDDoQIWLfxnYA1E66EkY0t67g9gw==}
+  '@antelopejs/tooling-configs@0.11.12':
+    resolution: {integrity: sha512-sM6acz/+p8PiU6rUec5TNUre4qMNYv4z4WH/0/hV7DDLh6G4eVhaSWAP5RjIHYErfgpmocnjo13UjJjaB8BlZg==}
     engines: {node: '>=22.18.0'}
     hasBin: true
     peerDependencies:
@@ -587,8 +587,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@oxlint/plugins@1.97.0':
-    resolution: {integrity: sha512-8gNwgIg89/v9asupdwKOOapwDbDBDsLO9h9YYGCbg7oUe6UECENHST/4r92L5kwOOR+y853P2SI190gWru4K4g==}
+  '@oxlint/plugins@1.98.0':
+    resolution: {integrity: sha512-yOZ4Fq7szYty3KwAYADr66WhT27kwK41U26WgV08pWkp27WZFtdjuwJSzzgp5bTmSQe/q9DA1MU0W+j+KbXtZw==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
   '@standard-schema/spec@1.1.0':
@@ -858,8 +858,8 @@ packages:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
 
-  brace-expansion@5.1.4:
-    resolution: {integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   cliui@8.0.1:
@@ -1122,9 +1122,9 @@ packages:
 
 snapshots:
 
-  '@antelopejs/tooling-configs@0.11.10(knip@6.56.2)(oxfmt@0.82.0)(oxlint@1.97.0(oxlint-tsgolint@7.1.2000))':
+  '@antelopejs/tooling-configs@0.11.12(knip@6.56.2)(oxfmt@0.82.0)(oxlint@1.97.0(oxlint-tsgolint@7.1.2000))':
     dependencies:
-      '@oxlint/plugins': 1.97.0
+      '@oxlint/plugins': 1.98.0
       dts-bundle-generator: 9.5.1
       minimatch: 10.2.6
       semver: 7.8.6
@@ -1430,7 +1430,7 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.97.0':
     optional: true
 
-  '@oxlint/plugins@1.97.0': {}
+  '@oxlint/plugins@1.98.0': {}
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -1574,7 +1574,7 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  brace-expansion@5.1.4:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -1692,7 +1692,7 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.1.4
+      brace-expansion: 5.1.6
 
   oxc-parser@0.162.0:
     dependencies:

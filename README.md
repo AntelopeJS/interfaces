@@ -39,10 +39,12 @@ The catalog the `ajs` CLI reads to find which modules implement an interface. It
 | [File Storage](https://github.com/AntelopeJS/interface-file-storage/tree/main/docs)         | `@antelopejs/interface-file-storage`        | `@antelopejs/file-storage-s3`, `@antelopejs/file-storage-local`                                              |
 | [Logging](https://interfaces.antelopejs.com/docs/core/logging)                              | `@antelopejs/interface-core`                | none: `@antelopejs/core` provides it                                                                         |
 | [MongoDB](https://interfaces.antelopejs.com/docs/mongodb)                                   | `@antelopejs/interface-mongodb`             | `@antelopejs/mongodb`                                                                                        |
+| [Payment](https://interfaces.antelopejs.com/docs/payment)                                   | `@antelopejs/interface-payment`             | `@antelopejs/stripe`, `@antelopejs/mollie`, `@antelopejs/checkout-com`                                       |
 | [Redis](https://interfaces.antelopejs.com/docs/redis)                                       | `@antelopejs/interface-redis`               | `@antelopejs/redis`                                                                                          |
 | [Redis Scheduler](https://interfaces.antelopejs.com/docs/redis-scheduler)                   | `@antelopejs/interface-redis-scheduler`     | `@antelopejs/redis`                                                                                          |
 | [RethinkDB](https://interfaces.antelopejs.com/docs/rethinkdb)                               | `@antelopejs/interface-rethinkdb`           | `@antelopejs/rethinkdb`                                                                                      |
 | [Stripe](https://interfaces.antelopejs.com/docs/stripe)                                     | `@antelopejs/interface-stripe`              | `@antelopejs/stripe`                                                                                         |
+| [Subscriptions](https://interfaces.antelopejs.com/docs/subscriptions)                       | `@antelopejs/interface-subscriptions`       | `@antelopejs/stripe`, `@antelopejs/mollie`, `@antelopejs/payment-subscriptions`                              |
 
 Registration does not publish an npm package or deploy its documentation. The
 public documentation site has its own source registry in

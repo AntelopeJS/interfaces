@@ -19,10 +19,12 @@
     "@antelopejs/interface-event-store": "event-store",
     "@antelopejs/interface-file-storage": "file-storage",
     "@antelopejs/interface-mongodb": "mongodb",
+    "@antelopejs/interface-payment": "payment",
     "@antelopejs/interface-redis": "redis",
     "@antelopejs/interface-redis-scheduler": "redis_scheduler",
     "@antelopejs/interface-rethinkdb": "rethinkdb",
-    "@antelopejs/interface-stripe": "stripe"
+    "@antelopejs/interface-stripe": "stripe",
+    "@antelopejs/interface-subscriptions": "subscriptions"
   },
   "starredInterfaces": [
     "api",
@@ -43,10 +45,12 @@
     "file-storage",
     "logging",
     "mongodb",
+    "payment",
     "redis",
     "redis_scheduler",
     "rethinkdb",
-    "stripe"
+    "stripe",
+    "subscriptions"
   ],
   "templates": [
     {

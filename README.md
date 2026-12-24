@@ -35,6 +35,7 @@ The catalog the `ajs` CLI reads to find which modules implement an interface. It
 | [Database Catalog](https://github.com/AntelopeJS/interface-database-catalog/tree/main/docs) | `@antelopejs/interface-database-catalog`    | `@antelopejs/postgres`, `@antelopejs/mysql` (MySQL, MariaDB), `@antelopejs/mongodb`, `@antelopejs/rethinkdb` |
 | [Database Decorators](https://interfaces.antelopejs.com/docs/database-decorators)           | `@antelopejs/interface-database-decorators` | `@antelopejs/database-decorators`                                                                            |
 | [Email](https://github.com/AntelopeJS/interface-email/tree/main/docs)                       | `@antelopejs/interface-email`               | `@antelopejs/nodemailer`, `@antelopejs/brevo`                                                                |
+| [Event Store](https://github.com/AntelopeJS/interface-event-store/tree/main/docs)           | `@antelopejs/interface-event-store`         | `@antelopejs/event-store-database`, `@antelopejs/clickhouse`                                                 |
 | [File Storage](https://github.com/AntelopeJS/interface-file-storage/tree/main/docs)         | `@antelopejs/interface-file-storage`        | `@antelopejs/file-storage-s3`, `@antelopejs/file-storage-local`                                              |
 | [Logging](https://interfaces.antelopejs.com/docs/core/logging)                              | `@antelopejs/interface-core`                | none: `@antelopejs/core` provides it                                                                         |
 | [MongoDB](https://interfaces.antelopejs.com/docs/mongodb)                                   | `@antelopejs/interface-mongodb`             | `@antelopejs/mongodb`                                                                                        |
@@ -102,10 +103,12 @@ This template runs the same DMS with a PostgreSQL sample database. `docker compo
 ```bash
 npx @antelopejs/core project init my-app --template dms-demo --yes
 cd my-app
+docker compose up -d
 pnpm dev
 ```
 
-The demo requires Node.js 24, pnpm and a running MongoDB instance. Run
+The demo requires Node.js 24, pnpm and a running PostgreSQL server, which
+`docker compose up -d` starts. Run
 `pnpm frontend:dev` in a second terminal. Then open the onboarding address that
 the backend console prints, and create the first administrator. See the
 [template README](https://github.com/AntelopeJS/template-dms-demo#readme)

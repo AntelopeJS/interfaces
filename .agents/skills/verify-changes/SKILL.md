@@ -46,7 +46,7 @@ When a change touches several packages, run one test file in each package you ch
 
 Start a service only when the test file you run needs it. A test that needs a service it cannot reach fails on its connection, not on your change.
 
-- MongoDB: run the test through a lease, such as `pnpm exec antelopejs-lease run -- pnpm exec ajs module test . --timeout 30000 -f dist/<path>.test.js`. The lease starts a mongod for this worktree on its own port and sets `MONGO_URL` and `MONGO_DATABASE`. When the test reads another variable, set it from these. Run `pnpm exec antelopejs-lease down --stop` when you are done.
+- MongoDB: run the command the repository gives for one test file, when it gives one. A test project that starts MongoDB itself, such as with `mongodb-memory-server`, ignores `MONGO_URL` and needs no lease. Otherwise run the test through a lease, such as `pnpm exec antelopejs-lease run -- pnpm exec ajs module test . --timeout 30000 -f dist/<path>.test.js`. The lease starts a mongod for this worktree on its own port and sets `MONGO_URL` and `MONGO_DATABASE`. When the test reads another variable, set it from these. Run `pnpm exec antelopejs-lease down --stop` when you are done.
 - Another service of `.github/compose.yml`: start it under a project name of your own, such as `docker compose -p <worktree> -f .github/compose.yml up -d --wait <service>`. Remove it after the test with `docker compose -p <worktree> -f .github/compose.yml down`. When its port is taken, another worktree runs it: leave that test to CI.
 
 Stop only what you started. Never stop a process or a container by a pattern match: it stops the work of other agents too.
